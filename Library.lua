@@ -426,3 +426,44 @@ end)
 end)]]
 
 return Library
+
+--[[
+local Window = Library:CreateWindow()
+
+local First = Window:Category("First")
+local First_1 = First:Category("Test1")
+local First_2 = First:Category("Test2")
+
+local First_1_TestToggle = First_1:Toggle("Test Toggle")
+local First_1_TestButton = First_1:Button("Test Button", function() print("Test") end)
+local First_1_TestLabel = First_1:Label("Test Label")
+local First_1_TestBox = First_1:Textbox("Test Textbox")
+local First_1_TestSlider = First_1:Slider("Test Slider", -10, 10)
+local First_1_TestDropdown = First_1:Dropdown("Test Dropdown", false, {"Test 1", "Test 2", "Test 3"})
+
+First_1_TestToggle:ChangeValue(true)
+First_1_TestToggle:ChangeValue(false)
+First_1_TestToggle:GetValue()
+
+First_1_TestLabel:Text() -- Get Text
+First_1_TestLabel:Text("Changing Text") -- Change Text
+
+First_1_TestBox:GetText()
+First_1_TestBox:ChangeText("Changing Text")
+
+First_1_TestSlider:GetValue()
+First_1_TestSlider:SetValue(0)
+
+First_1_TestDropdown:GetValues() -- Array / Always an Array {}
+First_1_TestDropdown:Add("Another 1")
+First_1_TestDropdown:Remove("Another 1") -- Case Sensitive
+
+local Second = Window:Category("Second")
+
+local Second_1_TestToggle = Second:Toggle("Test Toggle")
+local Second_1_TestButton = Second:Button("Test Button", function() print("Test") end)
+local Second_1_TestLabel = Second:Label("Test Label")
+local Second_1_TestBox = Second:Textbox("Test Textbox")
+local Second_1_TestSlider = Second:Slider("Test Slider", -10, 10)
+local Second_1_TestDropdown = Second:Dropdown("Test Dropdown", false, {"Test 1", "Test 2", "Test 3"})
+]]
